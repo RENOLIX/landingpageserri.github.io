@@ -129,8 +129,11 @@ input[aria-invalid=true]:focus,select[aria-invalid=true]:focus{border-color:#b80
 
 /* ============ Pied ============ */
 .pied{background:var(--vert);color:#d8efe1;font-size:15px}
-.pied .cadre{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-block:20px calc(20px + env(safe-area-inset-bottom))}
+.pied .cadre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;padding-block:16px calc(10px + env(safe-area-inset-bottom))}
 .pied a{display:inline-block;padding-block:12px;color:#fff}
+.credit{font-size:13px}
+.credit a{padding-block:13px;color:inherit;text-decoration:none}
+.credit span{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:.24em}
 .pied :focus-visible{outline-color:var(--jaune)}
 
 /* ============ Tablette et ordinateur ============ */
@@ -153,6 +156,7 @@ input[aria-invalid=true]:focus,select[aria-invalid=true]:focus{border-color:#b80
   .direct .bouton{min-height:62px;margin-top:20px;padding-inline:2.1em;font-size:19px}
   .rassure{display:block;margin-top:14px;color:var(--encre-douce)}
   .scene{width:calc(100% + var(--marge) + 3vw);margin:0 calc(-1*var(--marge)) 0 -3vw}
+  .pied .cadre{padding-block:12px}
   .achat{padding-block:20px 84px}
   .achat .cadre{grid-template-columns:minmax(0,1fr) minmax(400px,486px);gap:clamp(36px,5vw,84px);align-items:start}
   .contenu{padding-top:30px}
