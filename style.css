@@ -56,8 +56,8 @@ h1{font-size:clamp(33px,9.6vw,56px);line-height:1.03;letter-spacing:-.032em}
 h1 span{display:block}
 .detail{max-width:34em;margin-top:12px;color:var(--encre-douce);text-wrap:balance}
 .direct{display:flex;align-items:center;gap:clamp(12px,4.6vw,20px);margin-top:16px}
-.prix{font-size:clamp(46px,15.8vw,62px);font-weight:700;line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.prix small{font-size:.5em;letter-spacing:-.01em}
+.prix{--prix:clamp(46px,15.8vw,62px);font-size:var(--prix);font-weight:700;line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.prix small{font-size:calc(var(--prix)*.5);letter-spacing:-.01em}
 .direct .bouton{flex:1;padding-inline:.8em}
 .rassure{display:none}
 .scene{position:relative;width:calc(100% + 2*var(--marge));margin-inline:calc(-1*var(--marge));margin-top:-10px;aspect-ratio:6/5}
@@ -149,7 +149,7 @@ input[aria-invalid=true]:focus,select[aria-invalid=true]:focus{border-color:#b80
   h1{font-size:clamp(39px,3.95vw,58px)}
   .detail{margin-top:20px;font-size:18px}
   .direct{display:block;margin-top:26px}
-  .prix{font-size:clamp(84px,8.2vw,118px)}
+  .prix{--prix:clamp(84px,8.2vw,118px)}
   .direct .bouton{min-height:62px;margin-top:20px;padding-inline:2.1em;font-size:19px}
   .rassure{display:block;margin-top:14px;color:var(--encre-douce)}
   .scene{width:calc(100% + var(--marge) + 3vw);margin:0 calc(-1*var(--marge)) 0 -3vw}

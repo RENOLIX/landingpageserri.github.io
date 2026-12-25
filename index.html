@@ -511,12 +511,16 @@ window.WILAYAS = [
   const reseau = navigator.connection || {};
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lancerScene = () => {
+    // un téléphone reçoit des fichiers plus légers qu'un grand écran
+    const grand = scene.clientWidth * Math.min(2, window.devicePixelRatio || 1) > 920;
+    let posee = false;
     const photoFinale = () => {
+      if (posee) return;
+      posee = true;
       const photo = new Image();
       photo.alt = '';
       photo.className = 'fondu';
-      const pixels = scene.clientWidth * Math.min(2, window.devicePixelRatio || 1);
-      photo.src = `assets/img/pack-${pixels > 920 ? 1560 : 900}.webp`;
+      photo.src = `assets/img/pack-${grand ? 1560 : 900}.webp`;
       photo.decode().then(() => {
         scene.append(photo);
         photo.getBoundingClientRect();
@@ -542,7 +546,7 @@ window.WILAYAS = [
     film.addEventListener('playing', () => film.classList.add('la'), { once: true });
     film.addEventListener('error', sansFilm, { once: true });
     film.addEventListener('ended', photoFinale, { once: true });
-    film.src = 'assets/img/chute.mp4';
+    film.src = `assets/img/chute${grand ? '' : '-petit'}.mp4`;
     scene.append(film);
     setTimeout(jouer, 3000);
   };
