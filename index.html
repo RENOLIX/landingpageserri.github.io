@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+
+<!-- ============================================================
+     RÉGLAGES : c'est la seule partie à modifier pour recevoir les commandes.
+     ============================================================ -->
+<script>
+window.PACK_SERRI = {
+  // Prix d'un pack, en dinars. Il se met à jour partout sur la page.
+  // (Le titre, la description et l'image de partage, plus bas, se changent à part.)
+  prix: 500,
+
+  // Option 1 : recevoir les commandes sur WhatsApp.
+  // Le numéro au format international, sans + ni espace. Exemple : "2135XXXXXXXX"
+  whatsapp: "",
+
+  // Option 2 : envoyer les commandes vers un lien (Google Sheets, serveur…).
+  // Si ce lien est rempli, il passe avant WhatsApp.
+  lienCommandes: ""
+
+  // Tant que les deux sont vides, le formulaire est en mode test :
+  // tout fonctionne, mais la commande n'est envoyée nulle part (la page le dit).
+};
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pack Serri : 6 produits à 500 DA</title>
+<meta name="description" content="Un seul pack à 500 DA : 3 boîtes de 44 cubes et 3 sachets de 10 cubes de bouillon Serri, goûts harira, poulet et tomate.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="canonical" href="https://renolix.github.io/landingpageserri.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_DZ">
+<meta property="og:url" content="https://renolix.github.io/landingpageserri.github.io/">
+<meta property="og:title" content="Pack Serri : 6 produits à 500 DA">
+<meta property="og:description" content="3 boîtes de 44 cubes et 3 sachets de 10 cubes : harira, poulet et tomate.">
+<meta property="og:image" content="https://renolix.github.io/landingpageserri.github.io/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.rappel{visibility:visible!important;opacity:1!important}</style></noscript>
+</head>
+<body>
+
+<a class="evitement" href="#commande">Aller au formulaire de commande</a>
+
+<header class="entete">
+  <div class="cadre">
+    <a class="logo" href="#haut" aria-label="Serri, retour en haut de la page"><img src="assets/img/logo-serri.svg" width="129" height="68" alt="Serri"></a>
+    <a class="bouton rappel" id="rappel" href="#commande">Commander<span class="large-seul">&nbsp;pour <span data-prix>500</span>&nbsp;DA</span></a>
+  </div>
+</header>
+
+<main id="haut">
+
+  <!-- ============ 1. L'OFFRE ============ -->
+  <section class="hero" aria-labelledby="titre">
+    <div class="cadre">
+      <div class="offre">
+        <h1 id="titre"><span>6 produits Serri</span> <span>dans un seul pack</span></h1>
+        <p class="detail">3 boîtes de 44 cubes et 3 sachets de 10 cubes, en harira, poulet et tomate.</p>
+        <div class="direct">
+          <p class="prix"><span data-prix>500</span>&nbsp;<small>DA</small></p>
+          <a class="bouton" id="appel" href="#commande">Commander<span class="large-seul">&nbsp;le pack</span></a>
+        </div>
+        <p class="rassure">Vous payez à la réception.</p>
+      </div>
+      <div class="scene" id="scene">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/pack-900.webp 900w, assets/img/pack-1560.webp 1560w" sizes="(min-width:1500px) 900px, (min-width:960px) 60vw, 100vw">
+          <img src="assets/img/plateau-1560.webp" srcset="assets/img/plateau-900.webp 900w, assets/img/plateau-1560.webp 1560w" sizes="(min-width:1500px) 900px, (min-width:960px) 60vw, 100vw" width="1560" height="1300" alt="Le pack Serri sur un plateau vert : trois boîtes de 44 cubes devant et trois sachets de 10 cubes derrière, en harira, poulet et tomate" fetchpriority="high">
+        </picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. LE CONTENU ET LA COMMANDE ============ -->
+  <div class="achat">
+    <div class="cadre">
+
+      <section class="contenu" aria-labelledby="t-pack">
+        <h2 id="t-pack">162 cubes dans le pack</h2>
+
+        <div class="lot">
+          <h3>3 boîtes de 44 cubes</h3>
+          <p>40 cubes + 4 offerts, 176&nbsp;g par boîte</p>
+          <img src="assets/img/boites.webp" width="1400" height="406" alt="Trois boîtes Serri : harira, poulet et tomate" loading="lazy" decoding="async">
+          <ul class="gouts"><li>Harira</li><li>Poulet</li><li>Tomate</li></ul>
+        </div>
+
+        <div class="lot">
+          <h3>3 sachets de 10 cubes</h3>
+          <p>40&nbsp;g par sachet</p>
+          <img src="assets/img/sachets.webp" width="1400" height="548" alt="Trois sachets Serri : harira, poulet et tomate" loading="lazy" decoding="async">
+          <ul class="gouts"><li>Harira</li><li>Poulet</li><li>Tomate</li></ul>
+        </div>
+
+        <p class="emballage">Écrit sur l’emballage : sans gluten, épices naturelles, fabriqué en Algérie. Déconseillé en cas d’allergie à l’un des additifs indiqués sur l’étiquette.</p>
+      </section>
+
+      <div class="panneau" id="commande">
+        <form id="formulaire" novalidate aria-labelledby="t-commande">
+          <h2 id="t-commande">Commander</h2>
+
+          <div class="champ-f">
+            <label for="nom">Nom et prénom</label>
+            <input id="nom" name="nom" type="text" autocomplete="name" autocapitalize="words" maxlength="80" required aria-describedby="e-nom">
+            <p class="erreur" id="e-nom" hidden></p>
+          </div>
+
+          <div class="champ-f">
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="05, 06 ou 07" required aria-describedby="e-telephone">
+            <p class="erreur" id="e-telephone" hidden></p>
+          </div>
+
+          <div class="duo">
+            <div class="champ-f">
+              <label for="wilaya">Wilaya</label>
+              <select id="wilaya" name="wilaya" required aria-describedby="e-wilaya">
+                <option value="">Choisir</option>
+              </select>
+              <p class="erreur" id="e-wilaya" hidden></p>
+            </div>
+            <div class="champ-f">
+              <label for="commune">Commune</label>
+              <select id="commune" name="commune" required disabled aria-describedby="e-commune">
+                <option value="">Choisir</option>
+              </select>
+              <p class="erreur" id="e-commune" hidden></p>
+            </div>
+          </div>
+
+          <div class="champ-f" id="bloc-autre" hidden>
+            <label for="autre">Nom de votre commune</label>
+            <input id="autre" name="autre" type="text" autocomplete="address-level3" maxlength="60" aria-describedby="e-autre">
+            <p class="erreur" id="e-autre" hidden></p>
+          </div>
+
+          <div class="quantite">
+            <label for="quantite">Nombre de packs</label>
+            <div class="pas">
+              <button type="button" id="moins" aria-label="Enlever un pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+              <input id="quantite" name="quantite" type="text" inputmode="numeric" value="1" maxlength="2" autocomplete="off">
+              <button type="button" id="plus" aria-label="Ajouter un pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+            </div>
+          </div>
+
+          <div class="a-payer" aria-live="polite">
+            <p>Total<span>Hors livraison</span></p>
+            <p class="montant"><span data-total>500</span>&nbsp;DA</p>
+          </div>
+
+          <p class="echec" id="echec" role="alert" hidden></p>
+
+          <button class="bouton large" type="submit" id="envoyer"><span>Commander pour <span data-total>500</span>&nbsp;DA</span></button>
+          <p class="suite">On vous appelle pour confirmer l’adresse et le prix de la livraison. Vous payez quand vous recevez le pack.</p>
+          <noscript><p class="echec">Activez JavaScript dans votre navigateur pour commander.</p></noscript>
+        </form>
+
+        <div class="resultat" id="resultat" tabindex="-1" hidden></div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="cadre">
+    <p>Serri est une marque de Magimix, Oran.</p>
+    <p id="contact" hidden><a href="#">Une question ? Écrivez-nous sur WhatsApp</a></p>
+  </div>
+</footer>
+
+<script>
+/* Les 69 wilayas (dans l'ordre officiel, 1 à 69) et leurs communes.
+   Données : geoalgeria 1.1.4, licence ci-dessous.
+
+   MIT License
+
+   Copyright (c) 2025-2026 Yasser's Studio (https://yasser.studio)
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+*/
+window.WILAYAS = [
+  ["Adrar", "Adrar|Akabli|Aoulef|Bouda|Fenoughil|In Zghmir|Ouled Ahmed Timmi|Reggane|Sali|Sebaa|Tamantit|Tamest|Timekten|Tit|Tsabit|Zaouiet Kounta"],
+  ["Chlef", "Abou El Hassane|Ain Merane|Benairia|Beni Bouattab|Beni Haoua|Beni Rached|Boukadir|Bouzeghaia|Breira|Chettia|Chlef|Dahra|El Hadjadj|El Karimia|El Marsa|Harchoun|Herenfa|Labiod Medjadja|Moussadek|Oued Fodda|Oued Goussine|Oued Sly|Ouled Abbes|Ouled Ben Abdelkader|Ouled Fares|Oum Drou|Sendjas|Sidi Abderrahmane|Sidi Akkacha|Sobha|Tadjena|Talassa|Taougrit|Tenes|Zeboudja"],
+  ["Laghouat", "Ain Madhi|Benacer Benchohra|El Assafia|El Haouaita|Hassi Delaa|Hassi R'mel|Kheneg|Ksar El Hirane|Laghouat|Sidi Makhlouf|Tadjemout|Tadjrouna"],
+  ["Oum El Bouaghi", "Ain Babouche|Ain Beida|Ain Diss|Ain Fekroun|Ain Kercha|Ain M'lila|Ain Zitoun|Behir Chergui|Berriche|Bir Chouhada|Dhalaa|El Amiria|El Belala|El Djazia|El Fedjoudj Boughrara Sa|El Harmilia|Fkirina|Hanchir Toumghani|Ksar Sbahi|Meskiana|Oued Nini|Ouled Gacem|Ouled Hamla|Ouled Zouai|Oum El Bouaghi|Rahia|Sigus|Souk Naamane|Zorg"],
+  ["Batna", "Ain Djasser|Ain Touta|Ain Yagout|Arris|Batna|Beni Foudhala El Hakania|Boulhilat|Boumagueur|Boumia|Bouzina|Chemora|Chir|Djerma|El Hassi|El Madher|Fesdis|Foum Toub|Ghassira|Gosbat|Guigba|Hidoussa|Ichemoul|Inoughissen|Kimmel|Ksar Bellezma|Larbaa|Lazrou|Lemcene|Maafa|Menaa|Merouana|N Gaous|Oued Chaaba|Oued El Ma|Oued Taga|Ouled Aouf|Ouled Fadel|Ouled Sellem|Ouled Si Slimane|Ouyoun El Assafir|Rahbat|Ras El Aioun|Sefiane|Seriana|T Kout|Talkhamt|Taxlent|Tazoult|Teniet El Abed|Tighanimine|Tigharghar|Timgad|Zanet El Beida"],
+  ["Béjaïa", "Adekar|Ait R'zine|Ait-Smail|Akbou|Akfadou|Amalou|Amizour|Aokas|Barbacha|Bejaia|Beni Djellil|Beni K'sila|Beni-Mallikeche|Benimaouche|Boudjellil|Bouhamza|Boukhelifa|Chellata|Chemini|Darguina|Dra El Caid|El Kseur|Fenaia Il Maten|Feraoun|Ighil-Ali|Ighram|Kendira|Kherrata|Leflaye|M'cisna|Melbou|Oued Ghir|Ouzellaguen|Seddouk|Sidi Ayad|Sidi-Aich|Smaoun|Souk El Tenine|Souk Oufella|Tala Hamza|Tamokra|Tamridjet|Taourit Ighil|Taskriout|Tazmalt|Tibane|Tichy|Tifra|Timezrit|Tinebdar|Tizi-N'berber|Toudja"],
+  ["Biskra", "Ain Naga|Biskra|Bordj Ben Azzouz|Bouchakroun|Chetma|El Feidh|El Ghrous|El Hadjab|El Haouch|Foughala|Khenguet Sidi Nadji|Lichana|Lioua|M'chouneche|M'lili|Mekhadma|Meziraa|Oumache|Ourlal|Sidi Okba|Tolga|Zeribet El Oued"],
+  ["Béchar", "Abadla|Bechar|Beni-Ounif|Boukais|Erg-Ferradj|Kenadsa|Lahmar|Machraa-Houari-Boumediene|Meridja|Mogheul|Tabelbala|Taghit"],
+  ["Blida", "Ain Romana|Beni Mered|Beni-Tamou|Benkhelil|Blida|Bouarfa|Boufarik|Bougara|Bouinan|Chebli|Chiffa|Chrea|Djebabra|El-Affroun|Guerrouaou|Hammam Elouane|Larbaa|Meftah|Mouzaia|Oued Djer|Oued El Alleug|Ouled Slama|Ouled Yaich|Souhane|Soumaa"],
+  ["Bouira", "Aghbalou|Ahl El Ksar|Ain El Hadjar|Ain Laloui|Ain-Bessem|Ait Laaziz|Aomar|Ath Mansour|Bechloul|Bir Ghbalou|Bordj Okhriss|Bouderbala|Bouira|Boukram|Chorfa|Dechmia|Dirah|Djebahia|El Adjiba|El Asnam|El Hachimia|El Khabouzia|El-Hakimia|El-Mokrani|Guerrouma|Hadjera Zerga|Haizer|Hanif|Kadiria|Lakhdaria|M Chedallah|Maala|Maamora|Mezdour|Oued El Berdi|Ouled Rached|Raouraoua|Ridane|Saharidj|Souk El Khemis|Sour El Ghozlane|Taghzout|Taguedite|Z'barbar"],
+  ["Tamanrasset", "Abelsa|Ain Amguel|Idles|Tamanrasset|Tazrouk"],
+  ["Tébessa", "Ain Zerga|Bedjene|Bekkaria|Bir Dheheb|Bir Mokkadem|Boukhadra|Boulhaf Dyr|Cheria|El Kouif|El Malabiod|El Meridj|El Mezeraa|El Ogla|El-Aouinet|El-Houidjbet|Guorriguer|Hammamet|Morsott|Ouenza|Oum Ali|Saf Saf El Ouesra|Stah Guentis|Tebessa|Telidjen"],
+  ["Tlemcen", "Ain Fetah|Ain Fezza|Ain Ghoraba|Ain Kebira|Ain Nehala|Ain Tellout|Ain Youcef|Amieur|Azail|Bab El Assa|Beni Bahdel|Beni Boussaid|Beni Khellad|Beni Mester|Beni Ouarsous|Beni Smiel|Beni Snous|Bensekrane|Bouhlou|Chetouane|Dar Yaghmoracen|Djebala|El Fehoul|Fellaoucene|Ghazaouet|Hammam Boughrara|Hennaya|Honnaine|M'sirda Fouaga|Maghnia|Mansourah|Marsa Ben M'hidi|Nedroma|Oued Lakhdar|Ouled Mimoun|Ouled Riyah|Remchi|Sabra|Sebbaa Chioukh|Sebdou|Sidi Abdelli|Sidi Medjahed|Souahlia|Souani|Souk Tleta|Terny Beni Hediel|Tianet|Tlemcen|Zenata"],
+  ["Tiaret", "Ain Bouchekif|Ain Deheb|Ain Dzarit|Ain El Hadid|Ain Kermes|Chehaima|Dahmouni|Djebilet Rosfa|Djillali Ben Amar|Faidja|Frenda|Guertoufa|Madna|Mahdia|Mechraa Safa|Medrissa|Medroussa|Meghila|Mellakou|Nadorah|Naima|Oued Lilli|Rahouia|Sebaine|Sebt|Si Abdelghani|Sidi Abderrahmane|Sidi Ali Mellal|Sidi Bakhti|Sidi Hosni|Sougueur|Tagdempt|Takhemaret|Tiaret|Tidda|Tousnina"],
+  ["Tizi Ouzou", "Abi-Youcef|Aghribs|Agouni-Gueghrane|Ain-El-Hammam|Ain-Zaouia|Ait Aggouacha|Ait Bouaddou|Ait Boumahdi|Ait Khellili|Ait Yahia Moussa|Ait-Aissa-Mimoun|Ait-Chafaa|Ait-Mahmoud|Ait-Oumalou|Ait-Toudert|Ait-Yahia|Akbil|Akerrou|Assi-Youcef|Azazga|Azeffoun|Beni Zmenzer|Beni-Aissi|Beni-Douala|Beni-Yenni|Beni-Zikki|Boghni|Boudjima|Bounouh|Bouzeguene|Draa-Ben-Khedda|Draa-El-Mizan|Freha|Frikat|Iboudrarene|Idjeur|Iferhounene|Ifigha|Iflissen|Illilten|Illoula Oumalou|Imsouhal|Irdjen|Larbaa Nath Irathen|M'kira|Maatkas|Makouda|Mechtras|Mekla|Mizrana|Ouacif|Ouadhias|Ouaguenoun|Sidi Namane|Souama|Tadmait|Tigzirt|Timizart|Tirmitine|Tizi N'tleta|Tizi-Gheniff|Tizi-Ouzou|Tizi-Rached|Yakourene|Yatafene|Zekri"],
+  ["Alger", "Ain Benian|Ain Taya|Alger Centre|Bab El Oued|Bab Ezzouar|Baba Hassen|Bachedjerah|Baraki|Ben Aknoun|Beni Messous|Bir Mourad Rais|Bir Touta|Birkhadem|Bologhine Ibnou Ziri|Bordj El Bahri|Bordj El Kiffan|Bourouba|Bouzareah|Casbah|Cheraga|Dar El Beida|Dely Ibrahim|Djasr Kasentina|Douira|Draria|El Achour|El Biar|El Harrach|El Madania|El Magharia|El Marsa|El Mouradia|Hammamet|Herraoua|Hussein Dey|Hydra|Khraissia|Kouba|Les Eucalyptus|Maalma|Mohamed Belouzdad|Mohammadia|Oued Koriche|Oued Smar|Ouled Chebel|Ouled Fayet|Rahmania|Rais Hamidou|Reghaia|Rouiba|Sehaoula|Sidi M'hamed|Sidi Moussa|Souidania|Staoueli|Tessala El Merdja|Zeralda"],
+  ["Djelfa", "Ain Chouhada|Ain El Ibel|Ain Maabed|Benyagoub|Charef|Dar Chioukh|Djelfa|Douis|El Guedid|El Idrissia|Hassi Bahbah|Hassi El Euch|M'liliha|Moudjebara|Sidi Baizid|Taadmit|Zaafrane|Zaccar"],
+  ["Jijel", "Bordj T'har|Boudria Beniyadjis|Bouraoui Belhadef|Boussif Ouled Askeur|Chahna|Chekfa|Djemaa Beni Habibi|Djimla|El Ancer|El Aouana|El Kennar Nouchfi|El Milia|Emir Abdelkader|Erraguene Souissi|Ghebala|Jijel|Kaous|Khiri Oued Adjoul|Oudjana|Ouled Rabah|Ouled Yahia Khadrouch|Selma Benziada|Settara|Sidi Abdelaziz|Sidi Marouf|Taher|Texenna|Ziama Mansouriah"],
+  ["Sétif", "Ain Abessa|Ain Arnat|Ain Azel|Ain El Kebira|Ain Lahdjar|Ain Oulmene|Ain-Legradj|Ain-Roua|Ain-Sebt|Ait Naoual Mezada|Ait-Tizi|Amoucha|Babor|Bazer-Sakra|Beidha Bordj|Bellaa|Beni Chebana|Beni Fouda|Beni Ourtilane|Beni Oussine|Beni-Aziz|Beni-Mouhli|Bir Haddada|Bir-El-Arch|Bouandas|Bougaa|Bousselam|Boutaleb|Dehamcha|Djemila|Draa-Kebila|El Eulma|El Ouricia|El-Ouldja|Guellal|Guelta Zerka|Guenzet|Guidjel|Hamam Soukhna|Hamma|Hammam Guergour|Harbil|Kasr El Abtal|Maaouia|Maouaklane|Mezloug|Oued El Bared|Ouled Addouane|Ouled Sabor|Ouled Si Ahmed|Ouled Tebben|Rosfa|Salah Bey|Serdj-El-Ghoul|Setif|Tachouda|Tala-Ifacene|Taya|Tella|Tizi N'bechar"],
+  ["Saïda", "Ain El Hadjar|Ain Sekhouna|Ain Soltane|Doui Thabet|El Hassasna|Hounet|Maamora|Moulay Larbi|Ouled Brahim|Ouled Khaled|Saida|Sidi Ahmed|Sidi Amar|Sidi Boubekeur|Tircine|Youb"],
+  ["Skikda", "Ain Bouziane|Ain Charchar|Ain Kechra|Ain Zouit|Azzaba|Bekkouche Lakhdar|Ben Azzouz|Beni Bechir|Beni Oulbane|Beni Zid|Bin El Ouiden|Bouchetata|Cheraia|Collo|Djendel Saadi Mohamed|El Arrouch|El Ghedir|El Hadaiek|El Marsa|Emjez Edchich|Es Sebt|Filfila|Hammadi Krouma|Kanoua|Kerkara|Khenag Maoune|Oued Zhour|Ouldja Boulbalout|Ouled Attia|Ouled Habbaba|Oum Toub|Ramdane Djamel|Salah Bouchaour|Sidi Mezghiche|Skikda|Tamalous|Zerdezas|Zitouna"],
+  ["Sidi Bel Abbès", "Ain El Berd|Ain Kada|Ain Thrid|Ain Tindamine|Ain- Adden|Amarnas|Bedrabine El Mokrani|Belarbi|Ben Badis|Benachiba Chelia|Bir El Hammam|Boudjebaa El Bordj|Boukhanefis|Chetouane Belaila|Dhaya|El Hacaiba|Hassi Dahou|Hassi Zahana|Lamtar|M'cid|Makedra|Marhoum|Merine|Mezaourou|Mostefa Ben Brahim|Moulay Slissen|Oued Sebaa|Oued Sefioun|Oued Taourira|Ras El Ma|Redjem Demouche|Sehala Thaoura|Sfisef|Sidi Ali Benyoub|Sidi Ali Boussidi|Sidi Bel-Abbes|Sidi Brahim|Sidi Chaib|Sidi Dahou Zairs|Sidi Hamadouche|Sidi Khaled|Sidi Lahcene|Sidi Yacoub|Tabia|Taoudmout|Tefessour|Teghalimet|Telagh|Tenira|Tessala|Tilmouni|Zerouala"],
+  ["Annaba", "Ain El Berda|Annaba|Berrahal|Chetaibi|Cheurfa|El Bouni|El Hadjar|Oued El Aneb|Seraidi|Sidi Amar|Treat"],
+  ["Guelma", "Ain Ben Beida|Ain Larbi|Ain Makhlouf|Ain Regada|Ain Sandel|Belkheir|Bendjarah|Beni Mezline|Bordj Sabath|Bou Hachana|Bou Hamdane|Bouati Mahmoud|Bouchegouf|Boumahra Ahmed|Dahouara|Djeballah Khemissi|El Fedjoudj|Guelaat Bou Sbaa|Guelma|Hammam Debagh|Hammam N'bail|Heliopolis|Houari Boumedienne|Khezaras|Medjez Amar|Medjez Sfa|Nechmaya|Oued Cheham|Oued Ferragha|Oued Zenati|Ras El Agba|Roknia|Sellaoua Announa|Tamlouka"],
+  ["Constantine", "Ain Abid|Ain Smara|Beni Hamidane|Constantine|Didouche Mourad|El Khroub|Hamma Bouziane|Ibn Ziad|Messaoud Boudjeriou|Ouled Rahmoun|Zighoud Youcef"],
+  ["Médéa", "Aissaouia|Baata|Ben Chicao|Beni Slimane|Berrouaghia|Bir Ben Laabed|Bouaichoune|Bouchrahil|Bouskene|Djouab|Draa Esmar|El Azizia|El Guelbelkebir|El Hamdania|El Haoudane|El Omaria|Hannacha|Khams Djouamaa|Maghraoua|Medea|Medjebar|Mezerana|Mihoub|Ouamri|Oued Harbil|Ouled Bouachra|Ouled Brahim|Ouled Deid|Ouzera|Rebaia|Sedraya|Seghouane|Si Mahdjoub|Sidi Naamane|Sidi Rabie|Sidi Zahar|Sidi Ziane|Souagui|Tablat|Tamesguida|Tizi Mahdi|Tletat Ed Douair|Zoubiria"],
+  ["Mostaganem", "Achaacha|Ain-Boudinar|Ain-Nouissy|Ain-Sidi Cherif|Ain-Tedles|Benabdelmalek Ramdane|Bouguirat|Fornaka|Hadjadj|Hassi Mameche|Hassiane|Khadra|Kheir-Eddine|Mansourah|Mazagran|Mesra|Mostaganem|Nekmaria|Oued El Kheir|Ouled Boughalem|Ouled-Maalah|Safsaf|Sayada|Sidi Ali|Sidi Belaattar|Sidi-Lakhdar|Sirat|Souaflia|Sour|Stidia|Tazgait|Touahria"],
+  ["M'sila", "Ain El Hadjel|Ain Khadra|Belaiba|Beni Ilmane|Berhoum|Bouti Sayeh|Chellal|Dehahna|Hammam Dalaa|Khettouti Sed-El-Jir|M'sila|M'tarfa|Maadid|Maarif|Magra|Ouanougha|Ouled Addi Guebala|Ouled Derradj|Ouled Madhi|Ouled Mansour|Sidi Aissa|Sidi Hadjeres|Souamaa|Tarmount"],
+  ["Mascara", "Ain Fares|Ain Fekan|Ain Ferah|Ain Frass|Alaimia|Aouf|Benian|Bou Henni|Bouhanifia|Chorfa|El Bordj|El Gaada|El Ghomri|El Gueitena|El Hachem|El Keurt|El Mamounia|El Menaouer|Ferraguig|Froha|Gharrous|Ghriss|Guerdjoum|Hacine|Khalouia|Makhda|Maoussa|Mascara|Matemore|Mocta-Douz|Mohammadia|Nesmot|Oggaz|Oued El Abtal|Oued Taria|Ras El Ain Amirouche|Sedjerara|Sehailia|Sidi Abdeldjebar|Sidi Abdelmoumene|Sidi Boussaid|Sidi Kada|Sig|Tighennif|Tizi|Zahana|Zelamta"],
+  ["Ouargla", "Ain Beida|El Borma|Hassi Ben Abdellah|Hassi Messaoud|N'goussa|Ouargla|Rouissat|Sidi Khouiled"],
+  ["Oran", "Ain Biya|Ain Turk|Arzew|Ben Freha|Bethioua|Bir El Djir|Boufatis|Bousfer|Boutlelis|El Ancor|El Braya|El Kerma|Es Senia|Gdyel|Hassi Ben Okba|Hassi Bounif|Hassi Mefsoukh|Marsat El Hadjadj|Mers El Kebir|Messerghin|Oran|Oued Tlelat|Sidi Ben Yebka|Sidi Chami|Tafraoui"],
+  ["El Bayadh", "Boualem|Bougtoub|Brezina|Cheguig|El Bayadh|El Kheiter|Ghassoul|Kef El Ahmar|Krakda|Rogassa|Sidi Ameur|Sidi Slimane|Sidi Tiffour|Stitten|Tousmouline"],
+  ["Illizi", "Bordj Omar Driss|Debdeb|Illizi|In Amenas"],
+  ["Bordj Bou Arreridj", "Ain Taghrout|Ain Tesra|Belimour|Ben Daoud|Bir Kasdali|Bordj Bou Arreridj|Bordj Ghedir|Bordj Zemmoura|Colla|Djaafra|El Achir|El Annasseur|El Euch|El M'hir|El Main|Elhammadia|Ghailasa|Haraza|Hasnaoua|Khelil|Ksour|Mansoura|Medjana|Ouled Brahem|Ouled Dahmane|Ouled Sidi-Brahim|Rabta|Ras El Oued|Sidi-Embarek|Taglait|Tassamert|Tefreg|Teniet En Nasr|Tixter"],
+  ["Boumerdès", "Afir|Ammal|Baghlia|Ben Choud|Beni Amrane|Bordj Menaiel|Boudouaou|Boudouaou El Bahri|Boumerdes|Bouzegza Keddara|Chabet El Ameur|Corso|Dellys|Djinet|El Kharrouba|Hammedi|Isser|Khemis El Khechna|Larbatache|Leghata|Naciria|Ouled Aissa|Ouled Hedadj|Ouled Moussa|Si Mustapha|Sidi Daoud|Souk El Had|Taourga|Thenia|Tidjelabine|Timezrit|Zemmouri"],
+  ["El Tarf", "Ain El Assel|Ain Kerma|Asfour|Ben M Hidi|Berrihane|Besbes|Bougous|Bouhadjar|Bouteldja|Chebaita Mokhtar|Chefia|Chihani|Drean|Echatt|El Aioun|El Kala|El Tarf|Hammam Beni Salah|Lac Des Oiseaux|Oued Zitoun|Raml Souk|Souarekh|Zerizer|Zitouna"],
+  ["Tindouf", "Oum El Assel|Tindouf"],
+  ["Tissemsilt", "Ammari|Beni Chaib|Beni Lahcene|Bordj Bounaama|Bordj El Emir Abdelkader|Boucaid|Khemisti|Larbaa|Lardjem|Layoune|Lazharia|Maacem|Melaab|Ouled Bessam|Sidi Abed|Sidi Boutouchent|Sidi Lantri|Sidi Slimane|Tamellahet|Theniet El Had|Tissemsilt|Youssoufia"],
+  ["El Oued", "Bayadha|Ben Guecha|Debila|Douar El Maa|El Ogla|El-Oued|Guemar|Hamraia|Hassani Abdelkrim|Hassi Khalifa|Kouinine|Magrane|Mih Ouansa|Nakhla|Oued El Alenda|Ourmes|Reguiba|Robbah|Sidi Aoun|Taghzout|Taleb Larbi|Trifaoui"],
+  ["Khenchela", "Ain Touila|Babar|Baghai|Bouhmama|Chechar|Chelia|Djellal|El Hamma|El Mahmal|El Oueldja|Ensigha|Kais|Khenchela|Khirane|M'sara|M'toussa|Ouled Rechache|Remila|Tamza|Taouzianat|Yabous"],
+  ["Souk Ahras", "Ain Soltane|Ain Zana|Bir Bouhouche|Drea|Haddada|Hanencha|Khedara|Khemissa|M'daourouche|Machroha|Merahna|Oued Kebrit|Ouillen|Ouled Driss|Ouled Moumen|Oum El Adhaim|Ragouba|Safel El Ouiden|Sedrata|Sidi Fredj|Souk Ahras|Taoura|Terraguelt|Tiffech|Zaarouria|Zouabi"],
+  ["Tipaza", "Aghbal|Ahmer El Ain|Ain Tagourait|Attatba|Beni Mileuk|Bou Haroun|Bou Ismail|Bourkika|Chaiba|Cherchell|Damous|Douaouda|Fouka|Gouraya|Hadjout|Hadjret Ennous|Khemisti|Kolea|Larhat|Menaceur|Merad|Messelmoun|Nador|Sidi Ghiles|Sidi Rached|Sidi Semiane|Sidi-Amar|Tipaza"],
+  ["Mila", "Ahmed Rachedi|Ain Beida Harriche|Ain Mellouk|Ain Tine|Amira Arres|Benyahia Abderrahmane|Bouhatem|Chelghoum Laid|Chigara|Derrahi Bousselah|El Ayadi Barbes|El Mechira|Ferdjioua|Grarem Gouga|Hamala|Mila|Minar Zarza|Oued Athmenia|Oued Endja|Oued Seguen|Ouled Khalouf|Rouached|Sidi Khelifa|Sidi Merouane|Tadjenanet|Tassadane Haddada|Tassala Lematai|Teleghma|Terrai Bainen|Tiberguent|Yahia Beniguecha|Zeghaia"],
+  ["Aïn Defla", "Ain-Benian|Ain-Bouyahia|Ain-Defla|Ain-Lechiakh|Ain-Soltane|Ain-Torki|Arib|Bathia|Belaas|Ben Allal|Bir-Ould-Khelifa|Birbouche|Bordj-Emir-Khaled|Boumedfaa|Bourached|Djelida|Djemaa Ouled Cheikh|Djendel|El-Abadia|El-Amra|El-Attaf|El-Maine|Hammam-Righa|Hassania|Hoceinia|Khemis-Miliana|Mekhatria|Miliana|Oued Chorfa|Oued Djemaa|Rouina|Sidi-Lakhdar|Tacheta Zegagha|Tarik-Ibn-Ziad|Tiberkanine|Zeddine"],
+  ["Naâma", "Ain Ben Khelil|Ain Sefra|Asla|Djenienne Bourezg|El Biodh|Kasdir|Makmen Ben Amar|Mecheria|Moghrar|Naama|Sfissifa|Tiout"],
+  ["Aïn Témouchent", "Aghlal|Ain El Arbaa|Ain Kihal|Ain Temouchent|Ain Tolba|Aoubellil|Beni Saf|Bouzedjar|Chaabat El Ham|Chentouf|El Amria|El Maleh|El Messaid|Hammam Bou Hadjar|Hassasna|Hassi El Ghella|Oued Berkeche|Oued Sebbah|Ouled Boudjemaa|Ouled Kihal|Oulhaca El Gheraba|Sidi Ben Adda|Sidi Boumediene|Sidi Ouriache|Sidi Safi|Tamzoura|Terga"],
+  ["Ghardaïa", "Berriane|Bounoura|Dhayet Bendhahoua|El Atteuf|El Guerrara|Ghardaia|Mansoura|Metlili|Sebseb|Zelfana"],
+  ["Relizane", "Ain Rahma|Ain-Tarek|Ammi Moussa|Belaassel Bouzagza|Bendaoud|Beni Dergoun|Beni Zentis|Dar Ben Abdelah|Djidiouia|El H'madna|El Hassi|El Ouldja|El-Guettar|El-Matmar|Had Echkalla|Hamri|Kalaa|Lahlef|Mazouna|Mediouna|Mendes|Merdja Sidi Abed|Ouarizane|Oued El Djemaa|Oued Essalem|Oued-Rhiou|Ouled Aiche|Ouled Sidi Mihoub|Ramka|Relizane|Sidi Khettab|Sidi Lazreg|Sidi M'hamed Benali|Sidi M'hamed Benaouda|Sidi Saada|Souk El Had|Yellel|Zemmoura"],
+  ["Timimoun", "Aougrout|Charouine|Deldoul|Ksar Kaddour|Metarfa|Ouled Aissa|Ouled Said|Talmine|Timimoun|Tinerkouk"],
+  ["Bordj Badji Mokhtar", "Bordj Badji Mokhtar|Timiaouine"],
+  ["Ouled Djellal", "Besbes|Doucen|Ouled Djellal|Ras El Miad|Sidi Khaled"],
+  ["Béni Abbès", "Beni-Abbes|Beni-Ikhlef|El Ouata|Igli|Kerzaz|Ksabi|Ouled-Khodeir|Tamtert|Timoudi"],
+  ["In Salah", "Ain Salah|Foggaret Ezzoua|Inghar"],
+  ["In Guezzam", "Ain Guezzam|Tin Zouatine"],
+  ["Touggourt", "Benaceur|Blidet Amor|El Alia|El-Hadjira|M'naguer|Megarine|Nezla|Taibet|Tebesbest|Temacine|Touggourt|Zaouia El Abidia"],
+  ["Djanet", "Bordj El Haouass|Djanet"],
+  ["El M'Ghair", "Djamaa|El-M'ghaier|M'rara|Oum Touyour|Sidi Amrane|Sidi Khelil|Still|Tenedla"],
+  ["El Meniaa", "El Meniaa|Hassi Fehal|Hassi Gara"],
+  ["Aflou", "Aflou|Ain Sidi Ali|Brida|El Beidha|El Ghicha|Gueltat Sidi Saad|Hadj Mechri|Oued M'zi|Oued Morra|Sebgag|Sidi Bouzid|Taouiala"],
+  ["Barika", "Azil Abedelkader|Barika|Bitam|Djezzar|M Doukal|Ouled Ammar|Seggana|Tilatou"],
+  ["El Kantara", "Ain Zaatout|Branis|Djemorah|El Kantara|El Outaya"],
+  ["Bir El Ater", "Bir-El-Ater|El Ogla El Malha|Ferkane|Negrine"],
+  ["El Aricha", "Bouihi|El Aricha|El Gor|Sidi Djillali"],
+  ["Ksar Chellala", "Hamadia|Ksar Chellala|Rechaiga|Serghine|Zmalet El Emir Abdelkader"],
+  ["Aïn Oussera", "Ain Fekka|Aïn Oussera|Benhar|Birine|Bouira Lahdab|El Khemis|Guernini|Had Sahary|Hassi Fedoul|Sidi Laadjel"],
+  ["Messaad", "Amourah|Faidh El Botma|Guettara|Messaad|Oum Laadham|Sed Rahal|Selmana"],
+  ["Ksar El Boukhari", "Ain Boucif|Ain Ouksir|Aziz|Boghar|Bouaiche|Boughzoul|Chabounia|Chelalet El Adhaoura|Cheniguel|Derrag|El Ouinet|Kef Lakhdar|Ksar El Boukhari|M'fatha|Ouled Antar|Ouled Emaaraf|Ouled Hellal|Oum El Djellil|Saneg|Sidi Demed|Tafraout"],
+  ["Bou Saâda", "Ain El Melh|Ain Fares|Ain Rich|Ben Srour|Benzouh|Bir Foda|Bou Saada|Djebel Messaad|El Hamel|El Houamed|Khoubana|M'cif|Medjedel|Mohamed Boudiaf|Ouled Sidi Brahim|Ouled Slimane|Oulteme|Slim|Tamsa|Zarzour"],
+  ["El Abiodh Sidi Cheikh", "Ain El Orak|Arbaouat|Boussemghoun|Chellala|El Bnoud|El Mehara|Labiodh Sidi Cheikh"]
+];
+</script>
+
+<script>
+(() => {
+  'use strict';
+  const reglages = window.PACK_SERRI || {};
+  const WILAYAS = window.WILAYAS || [];
+  const $ = (id) => document.getElementById(id);
+  const nombre = (n) => new Intl.NumberFormat('fr-FR').format(n).replace(/[\u202f\u00a0]/g, '\u00a0');
+
+  /* ---------- Prix (un seul endroit à changer : index.html, tout en haut) ---------- */
+  const PRIX = Number(reglages.prix) > 0 ? Number(reglages.prix) : 500;
+  document.querySelectorAll('[data-prix]').forEach((e) => { e.textContent = nombre(PRIX); });
+
+  /* ---------- Formulaire ---------- */
+  const form = $('formulaire');
+  const nom = $('nom'), tel = $('telephone'), wilaya = $('wilaya'), commune = $('commune'), autre = $('autre');
+  const quantite = $('quantite'), envoyer = $('envoyer'), echec = $('echec'), resultat = $('resultat');
+  const AUTRE = '__autre__';
+  const MAX = 20;
+
+  const option = (valeur, texte) => new Option(texte, valeur);
+  WILAYAS.forEach(([w], i) => wilaya.add(option(String(i + 1), `${String(i + 1).padStart(2, '0')} ${w}`)));
+
+  const remplirCommunes = () => {
+    const w = WILAYAS[Number(wilaya.value) - 1];
+    commune.length = 0;
+    commune.disabled = !w;
+    commune.add(option('', 'Choisir'));
+    if (w) {
+      w[1].split('|').forEach((c) => commune.add(option(c, c)));
+      commune.add(option(AUTRE, 'Autre commune'));
+    }
+    basculerAutre();
+  };
+  const basculerAutre = () => {
+    const oui = commune.value === AUTRE;
+    $('bloc-autre').hidden = !oui;
+    if (!oui) { autre.value = ''; montrer(autre, ''); }
+  };
+
+  /* 0555 12 34 56, 555 12 34 56, +213 555 12 34 56, 00213…, chiffres arabes : tout devient 0555123456 */
+  const numero = (v) => v
+    .replace(/[\u0660-\u0669]/g, (c) => c.charCodeAt(0) - 0x660)
+    .replace(/[^\d+]/g, '')
+    .replace(/^(?:\+|00)?2130?(?=[567]\d{8}$)/, '0')
+    .replace(/\D/g, '')
+    .replace(/^(?=[567]\d{8}$)/, '0');
+
+  const propre = (v) => v.replace(/\s+/g, ' ').trim();
+
+  const regles = [
+    [nom, () => (propre(nom.value).length < 3 ? 'Indiquez votre nom et prénom.' : '')],
+    [tel, () => {
+      const n = numero(tel.value);
+      if (!n) return 'Indiquez votre numéro de téléphone.';
+      return /^0[567]\d{8}$/.test(n) ? '' : 'Ce numéro n’est pas complet : il faut 10 chiffres qui commencent par 05, 06 ou 07.';
+    }],
+    [wilaya, () => (wilaya.value ? '' : 'Choisissez votre wilaya.')],
+    [commune, () => (commune.value ? '' : wilaya.value ? 'Choisissez votre commune.' : 'Choisissez d’abord la wilaya.')],
+    [autre, () => (commune.value === AUTRE && propre(autre.value).length < 2 ? 'Écrivez le nom de votre commune.' : '')],
+  ];
+  const montrer = (champ, message) => {
+    const e = $('e-' + champ.id);
+    e.textContent = message;
+    e.hidden = !message;
+    if (message) champ.setAttribute('aria-invalid', 'true'); else champ.removeAttribute('aria-invalid');
+  };
+
+  /* on corrige en direct seulement après une première erreur */
+  regles.forEach(([champ, regle]) => {
+    const evenement = champ.tagName === 'SELECT' ? 'change' : 'input';
+    champ.addEventListener(evenement, () => { if (champ.getAttribute('aria-invalid')) montrer(champ, regle()); });
+  });
+  tel.addEventListener('blur', () => {
+    const n = numero(tel.value);
+    if (/^0[567]\d{8}$/.test(n)) tel.value = n.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4');
+    else if (n.length > 3) montrer(tel, regles[1][1]());
+  });
+  wilaya.addEventListener('change', () => { remplirCommunes(); montrer(commune, ''); });
+  commune.addEventListener('change', () => { basculerAutre(); if (commune.value === AUTRE) autre.focus(); });
+
+  /* ---------- Quantité et total ---------- */
+  const lireQuantite = () => Math.min(MAX, Math.max(1, parseInt(quantite.value.replace(/\D/g, ''), 10) || 1));
+  const total = () => {
+    const n = lireQuantite();
+    document.querySelectorAll('[data-total]').forEach((e) => { e.textContent = nombre(n * PRIX); });
+    $('moins').disabled = n <= 1;
+    $('plus').disabled = n >= MAX;
+  };
+  const changer = (pas) => { quantite.value = Math.min(MAX, Math.max(1, lireQuantite() + pas)); total(); };
+  $('moins').addEventListener('click', () => changer(-1));
+  $('plus').addEventListener('click', () => changer(1));
+  quantite.addEventListener('input', total);
+  quantite.addEventListener('blur', () => { quantite.value = lireQuantite(); total(); });
+  quantite.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp') { e.preventDefault(); changer(1); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); changer(-1); }
+  });
+
+  /* ---------- Envoi ---------- */
+  const lien = String(reglages.lienCommandes || '').trim();
+  const whatsapp = String(reglages.whatsapp || '').replace(/\D/g, '').replace(/^00/, '').replace(/^0(?=[567]\d{8}$)/, '213');
+  const mode = /^https?:\/\//.test(lien) ? 'lien' : whatsapp ? 'whatsapp' : 'test';
+
+  if (whatsapp) {
+    $('contact').hidden = false;
+    $('contact').firstElementChild.href = `https://wa.me/${whatsapp}`;
+  }
+
+  const lireCommande = () => {
+    const n = lireQuantite();
+    return {
+      produit: 'Pack Serri (6 produits)',
+      nom: propre(nom.value),
+      telephone: numero(tel.value),
+      wilaya: wilaya.options[wilaya.selectedIndex].text,
+      commune: commune.value === AUTRE ? propre(autre.value) : commune.value,
+      quantite: n,
+      total: n * PRIX,
+      date: new Date().toISOString(),
+    };
+  };
+  const texteCommande = (c) => [
+    'Nouvelle commande : Pack Serri',
+    `Nom : ${c.nom}`,
+    `Téléphone : ${c.telephone}`,
+    `Wilaya : ${c.wilaya}`,
+    `Commune : ${c.commune}`,
+    `Quantité : ${c.quantite} pack${c.quantite > 1 ? 's' : ''}`,
+    `Total : ${nombre(c.total)} DA, livraison à confirmer`,
+  ].join('\n');
+
+  const element = (balise, texte, classe) => {
+    const e = document.createElement(balise);
+    if (texte) e.textContent = texte;
+    if (classe) e.className = classe;
+    return e;
+  };
+  const afficherResultat = (c, urlWhatsapp) => {
+    const textes = {
+      test: ['Les commandes ne sont pas encore ouvertes', 'La page est en préparation : votre commande n’est partie nulle part.', 'Mode test. Pour recevoir les commandes, ajoutez un numéro WhatsApp ou un lien en haut du fichier index.html.'],
+      whatsapp: ['Encore une étape : envoyez le message', 'WhatsApp s’ouvre avec votre commande déjà écrite. Appuyez sur Envoyer pour la valider.', ''],
+      lien: ['Merci, votre commande est envoyée', 'Gardez votre téléphone à portée : on vous appelle pour confirmer la livraison.', ''],
+    }[mode];
+    resultat.replaceChildren();
+    resultat.append(element('h3', textes[0]));
+    if (textes[1]) resultat.append(element('p', textes[1]));
+    const dl = element('dl');
+    [['Nom', c.nom], ['Téléphone', c.telephone.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4')], ['Livraison', `${c.commune}, ${c.wilaya.slice(3)}`],
+      ['Commande', `${c.quantite} pack${c.quantite > 1 ? 's' : ''} Serri`], ['Total', `${nombre(c.total)}\u00a0DA`]].forEach(([t, d]) => {
+      const l = element('div'); l.append(element('dt', t), element('dd', d)); dl.append(l);
+    });
+    resultat.append(dl);
+    if (textes[2]) resultat.append(element('p', textes[2], 'note'));
+    const actions = element('div', '', 'actions');
+    if (urlWhatsapp) {
+      const a = element('a', 'Ouvrir WhatsApp', 'bouton');
+      a.href = urlWhatsapp; a.target = '_blank'; a.rel = 'noopener';
+      actions.append(a);
+    }
+    const retour = element('button', mode === 'lien' ? 'Faire une autre commande' : 'Modifier la commande', 'discret');
+    retour.type = 'button';
+    retour.addEventListener('click', () => {
+      if (mode === 'lien') { form.reset(); remplirCommunes(); total(); }
+      resultat.hidden = true; form.hidden = false; nom.focus();
+    });
+    actions.append(retour);
+    resultat.append(actions);
+    form.hidden = true;
+    resultat.hidden = false;
+    resultat.focus({ preventScroll: true });
+    resultat.parentElement.scrollIntoView({ block: 'center' });
+  };
+
+  let enCours = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (enCours) return;
+    echec.hidden = true;
+    let premier = null;
+    regles.forEach(([champ, regle]) => {
+      const message = regle();
+      montrer(champ, message);
+      if (message && !premier) premier = champ;
+    });
+    if (premier) { premier.focus(); return; }
+
+    const c = lireCommande();
+    if (mode === 'test') return afficherResultat(c);
+    if (mode === 'whatsapp') {
+      const url = `https://wa.me/${whatsapp}?text=${encodeURIComponent(texteCommande(c))}`;
+      window.open(url, '_blank', 'noopener');
+      return afficherResultat(c, url);
+    }
+
+    const texteBouton = [...envoyer.childNodes];
+    enCours = true;
+    envoyer.setAttribute('aria-disabled', 'true');
+    envoyer.replaceChildren('Envoi en cours…');
+    const minuterie = new AbortController();
+    const fin = setTimeout(() => minuterie.abort(), 20000);
+    try {
+      const r = await fetch(lien, { method: 'POST', body: new URLSearchParams(c), headers: { Accept: 'application/json' }, signal: minuterie.signal });
+      if (!r.ok) throw new Error(String(r.status));
+      afficherResultat(c);
+    } catch (_) {
+      echec.textContent = 'La commande n’est pas partie. Vérifiez votre connexion internet, puis réessayez.';
+      echec.hidden = false;
+    } finally {
+      clearTimeout(fin);
+      enCours = false;
+      envoyer.removeAttribute('aria-disabled');
+      envoyer.replaceChildren(...texteBouton);
+    }
+  });
+
+  /* ---------- Bouton de l'en-tête : il apparaît quand ni l'offre ni le formulaire ne sont à l'écran ---------- */
+  const rappel = $('rappel');
+  if ('IntersectionObserver' in window) {
+    const aLEcran = new Set();
+    const obs = new IntersectionObserver((entrees) => {
+      entrees.forEach((x) => { if (x.isIntersecting) aLEcran.add(x.target); else aLEcran.delete(x.target); });
+      rappel.classList.toggle('visible', aLEcran.size === 0);
+    }, { rootMargin: '-70px 0px 0px 0px' });
+    obs.observe($('appel'));
+    obs.observe($('commande'));
+  } else {
+    rappel.classList.add('visible');
+  }
+
+  /* ---------- La scène 3D : les cubes tombent une fois sur le plateau, puis tout s'arrête ----------
+     Sans animation si le visiteur l'a demandé ou si sa connexion est lente : la photo suffit. */
+  const scene = $('scene');
+  const reseau = navigator.connection || {};
+  const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lancerScene = () => {
+    const photoFinale = () => {
+      const photo = new Image();
+      photo.alt = '';
+      photo.className = 'fondu';
+      const pixels = scene.clientWidth * Math.min(2, window.devicePixelRatio || 1);
+      photo.src = `assets/img/pack-${pixels > 920 ? 1560 : 900}.webp`;
+      photo.decode().then(() => {
+        scene.append(photo);
+        photo.getBoundingClientRect();
+        photo.classList.add('la');
+      }).catch(() => {});
+    };
+    const film = document.createElement('video');
+    film.className = 'fondu';
+    film.muted = true;
+    film.defaultMuted = true;
+    film.playsInline = true;
+    film.preload = 'auto';
+    film.tabIndex = -1;
+    film.setAttribute('aria-hidden', 'true');
+    let parti = false;
+    const sansFilm = () => { film.remove(); photoFinale(); };
+    const jouer = () => {
+      if (parti) return;
+      parti = true;
+      film.play().catch(sansFilm);
+    };
+    film.addEventListener('canplaythrough', jouer, { once: true });
+    film.addEventListener('playing', () => film.classList.add('la'), { once: true });
+    film.addEventListener('error', sansFilm, { once: true });
+    film.addEventListener('ended', photoFinale, { once: true });
+    film.src = 'assets/img/chute.mp4';
+    scene.append(film);
+    setTimeout(jouer, 3000);
+  };
+  if (!calme && !reseau.saveData && !/2g|3g/.test(reseau.effectiveType || '')) {
+    if (document.readyState === 'complete') lancerScene();
+    else window.addEventListener('load', lancerScene, { once: true });
+  }
+
+  remplirCommunes();
+  total();
+})();
+</script>
+</body>
+</html>
