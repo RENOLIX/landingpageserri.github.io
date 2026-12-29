@@ -17,6 +17,13 @@ Dans `index.html`, tout en haut, bloc **RÉGLAGES** :
 
 Si les deux sont vides, le formulaire est en **mode test** : la commande n'est envoyée nulle part, et la page le dit.
 
+## Pixel Meta
+
+L'identifiant est dans `index.html`, deux fois : dans le script du haut et dans la balise `noscript`. Le pixel compte :
+
+- `PageView` à chaque visite ;
+- `Purchase` à chaque commande enregistrée, au prix des packs sans la livraison, en DZD.
+
 ## Fichiers
 
 - `index.html` : la page, les réglages, la liste des 69 wilayas et le formulaire

@@ -40,11 +40,38 @@ window.PACK_SERRI = {
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+
+<!-- Pixel Meta : compte les visites. Chaque commande enregistrée est comptée plus bas, dans l'envoi du formulaire.
+     Le fichier de Meta est plus lourd que la page : il part quand les cubes commencent à tomber, au premier geste du visiteur,
+     ou au bout de 3 secondes. Chargé tout de suite, il retarderait l'animation sur une connexion lente. -->
+<script>
+var chargerPixel = function () {
+chargerPixel = function () {};
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1020457294045330');
+fbq('track', 'PageView');
+// sans cette ligne, chaque appui sur « Commander » (#commande) compterait comme une nouvelle visite
+fbq.disablePushState = true;
+};
+setTimeout(function () { chargerPixel(); }, 3000);
+['pointerdown', 'keydown', 'scroll'].forEach(function (geste) {
+  addEventListener(geste, function () { chargerPixel(); }, { once: true, passive: true });
+});
+</script>
+
 <link rel="preload" href="assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <noscript><style>.rappel{visibility:visible!important;opacity:1!important}</style></noscript>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1020457294045330&amp;ev=PageView&amp;noscript=1"></noscript>
 
 <a class="evitement" href="#commande">Aller au formulaire de commande</a>
 
@@ -461,6 +488,14 @@ window.WILAYAS = [
     resultat.parentElement.scrollIntoView({ block: 'center' });
   };
 
+  // Pixel Meta : chaque commande enregistrée compte comme un achat (prix des packs, sans la livraison).
+  // Ni le nom, ni le téléphone, ni l'adresse du client ne sont transmis.
+  const compterAchat = (c) => {
+    try {
+      window.fbq('track', 'Purchase', { value: c.total, currency: 'DZD', content_name: 'Pack Serri', num_items: c.quantite });
+    } catch (_) { /* pixel bloqué par le navigateur : la commande, elle, est bien partie */ }
+  };
+
   let enCours = false;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -495,6 +530,7 @@ window.WILAYAS = [
       const reponse = await r.json();
       if (!reponse || reponse.ok !== true) { refus = (reponse && reponse.message) || ''; throw new Error(String(r.status)); }
       afficherResultat(c);
+      compterAchat(c);
     } catch (_) {
       echec.textContent = refus || 'La commande n’est pas partie. Vérifiez votre connexion internet, puis réessayez.';
       echec.hidden = false;
@@ -527,7 +563,7 @@ window.WILAYAS = [
   const scene = $('scene');
   const reseau = navigator.connection || {};
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const laSuite = () => document.documentElement.classList.remove('attend');
+  const laSuite = () => { document.documentElement.classList.remove('attend'); chargerPixel(); };
 
   const aLEcran = (e) => new Promise((ok) => {
     if (!('IntersectionObserver' in window)) { ok(); return; }
@@ -609,6 +645,7 @@ window.WILAYAS = [
       await auCalme();
       await film.play();
       preparerPhoto();
+      chargerPixel();
       // un film de 1,9 s qui n'a pas fini au bout de 4 s est resté figé : la photo complète prend sa place
       setTimeout(finir, 4000);
     } catch (_) {
