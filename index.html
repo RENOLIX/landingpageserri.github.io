@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 
 <!-- ============================================================
-     RÉGLAGES : c'est la seule partie à modifier pour recevoir les commandes.
+     RÉGLAGES : le prix, et l'endroit où partent les commandes.
      ============================================================ -->
 <script>
 window.PACK_SERRI = {
@@ -12,15 +12,14 @@ window.PACK_SERRI = {
   // (Le titre, la description et l'image de partage, plus bas, se changent à part.)
   prix: 500,
 
-  // Option 1 : recevoir les commandes sur WhatsApp.
-  // Le numéro au format international, sans + ni espace. Exemple : "2135XXXXXXXX"
-  whatsapp: "",
+  // Où partent les commandes : le fichier qui les reçoit sur l'hébergement magimixalgerie.com.
+  lienCommandes: "https://magimixalgerie.com/serri/commandes/recevoir.php",
 
-  // Option 2 : envoyer les commandes vers un lien (Google Sheets, serveur…).
-  // Si ce lien est rempli, il passe avant WhatsApp.
-  lienCommandes: ""
+  // Autre possibilité : les recevoir sur WhatsApp. Laissez alors lienCommandes vide ("")
+  // et mettez ici le numéro au format international, sans + ni espace. Exemple : "2135XXXXXXXX"
+  whatsapp: ""
 
-  // Tant que les deux sont vides, le formulaire est en mode test :
+  // Si les deux sont vides, le formulaire est en mode test :
   // tout fonctionne, mais la commande n'est envoyée nulle part (la page le dit).
 };
 </script>
@@ -72,8 +71,12 @@ window.PACK_SERRI = {
       </div>
       <div class="scene" id="scene">
         <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/pack-900.webp 900w, assets/img/pack-1560.webp 1560w" sizes="(min-width:1500px) 900px, (min-width:960px) 60vw, 100vw">
-          <img src="assets/img/plateau-1560.webp" srcset="assets/img/plateau-900.webp 900w, assets/img/plateau-1560.webp 1560w" sizes="(min-width:1500px) 900px, (min-width:960px) 60vw, 100vw" width="1560" height="1300" alt="Le pack Serri sur un plateau vert : trois boîtes de 44 cubes devant et trois sachets de 10 cubes derrière, en harira, poulet et tomate" fetchpriority="high">
+          <source media="(prefers-reduced-motion: reduce)" type="image/avif" srcset="assets/img/pack-900.avif 900w, assets/img/pack-1560.avif 1560w" sizes="(min-width:1500px) 900px, 60vw">
+          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/pack-900.webp 900w, assets/img/pack-1560.webp 1560w" sizes="(min-width:1500px) 900px, 60vw">
+          <source media="(max-width:959px)" type="image/avif" srcset="assets/img/plateau-900.avif">
+          <source type="image/avif" srcset="assets/img/plateau-900.avif 900w, assets/img/plateau-1560.avif 1560w" sizes="(min-width:1500px) 900px, 60vw">
+          <source media="(max-width:959px)" srcset="assets/img/plateau-900.webp">
+          <img src="assets/img/plateau-1560.webp" srcset="assets/img/plateau-900.webp 900w, assets/img/plateau-1560.webp 1560w" sizes="(min-width:1500px) 900px, 60vw" width="1560" height="1300" alt="Le pack Serri sur un plateau vert : trois boîtes de 44 cubes devant et trois sachets de 10 cubes derrière, en harira, poulet et tomate" fetchpriority="high">
         </picture>
       </div>
     </div>
@@ -87,14 +90,22 @@ window.PACK_SERRI = {
         <div class="lot">
           <h2>3 boîtes de 44 cubes</h2>
           <p>176&nbsp;g par boîte</p>
-          <img src="assets/img/boites.webp" width="1400" height="406" alt="Trois boîtes Serri : harira, poulet et tomate" loading="lazy" decoding="async">
+          <picture>
+            <source media="(max-width:959px)" type="image/avif" srcset="assets/img/boites-900.avif">
+            <source type="image/avif" srcset="assets/img/boites-1400.avif">
+            <img src="assets/img/boites.webp" width="1400" height="406" alt="Trois boîtes Serri : harira, poulet et tomate" loading="lazy" decoding="async">
+          </picture>
           <ul class="gouts"><li>Harira</li><li>Poulet</li><li>Tomate</li></ul>
         </div>
 
         <div class="lot">
           <h2>3 sachets de 10 cubes</h2>
           <p>40&nbsp;g par sachet</p>
-          <img src="assets/img/sachets.webp" width="1400" height="548" alt="Trois sachets Serri : harira, poulet et tomate" loading="lazy" decoding="async">
+          <picture>
+            <source media="(max-width:959px)" type="image/avif" srcset="assets/img/sachets-900.avif">
+            <source type="image/avif" srcset="assets/img/sachets-1400.avif">
+            <img src="assets/img/sachets.webp" width="1400" height="548" alt="Trois sachets Serri : harira, poulet et tomate" loading="lazy" decoding="async">
+          </picture>
           <ul class="gouts"><li>Harira</li><li>Poulet</li><li>Tomate</li></ul>
         </div>
       </section>
@@ -379,7 +390,7 @@ window.WILAYAS = [
   /* ---------- Envoi ---------- */
   const lien = String(reglages.lienCommandes || '').trim();
   const whatsapp = String(reglages.whatsapp || '').replace(/\D/g, '').replace(/^00/, '').replace(/^0(?=[567]\d{8}$)/, '213');
-  const mode = /^https?:\/\//.test(lien) ? 'lien' : whatsapp ? 'whatsapp' : 'test';
+  const mode = lien ? 'lien' : whatsapp ? 'whatsapp' : 'test';
 
   if (whatsapp) {
     $('contact').hidden = false;
@@ -477,12 +488,15 @@ window.WILAYAS = [
     envoyer.replaceChildren('Envoi en cours…');
     const minuterie = new AbortController();
     const fin = setTimeout(() => minuterie.abort(), 20000);
+    let refus = '';
     try {
       const r = await fetch(lien, { method: 'POST', body: new URLSearchParams(c), headers: { Accept: 'application/json' }, signal: minuterie.signal });
-      if (!r.ok) throw new Error(String(r.status));
+      // seul un « ok » du serveur compte : une commande perdue ne doit jamais afficher « Merci »
+      const reponse = await r.json();
+      if (!reponse || reponse.ok !== true) { refus = (reponse && reponse.message) || ''; throw new Error(String(r.status)); }
       afficherResultat(c);
     } catch (_) {
-      echec.textContent = 'La commande n’est pas partie. Vérifiez votre connexion internet, puis réessayez.';
+      echec.textContent = refus || 'La commande n’est pas partie. Vérifiez votre connexion internet, puis réessayez.';
       echec.hidden = false;
     } finally {
       clearTimeout(fin);
@@ -507,55 +521,111 @@ window.WILAYAS = [
   }
 
   /* ---------- La scène 3D : les cubes tombent une fois sur le plateau, puis tout s'arrête ----------
-     Sans animation si le visiteur l'a demandé ou si sa connexion est lente : la photo suffit. */
+     Le film est téléchargé en entier avant de partir : il ne saccade jamais, même quand le serveur est lent.
+     En attendant, la photo du plateau est déjà là. Pas de film si le visiteur économise ses données
+     ou a demandé moins de mouvement. */
   const scene = $('scene');
   const reseau = navigator.connection || {};
   const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const lancerScene = () => {
+  const laSuite = () => document.documentElement.classList.remove('attend');
+
+  const aLEcran = (e) => new Promise((ok) => {
+    if (!('IntersectionObserver' in window)) { ok(); return; }
+    const o = new IntersectionObserver((x) => { if (x.some((y) => y.isIntersecting)) { o.disconnect(); ok(); } }, { threshold: 0.4 });
+    o.observe(e);
+  });
+
+  // les premières images du film sont prêtes (un iPhone ne le dit pas toujours : une seconde d'attente au plus)
+  const pret = (film) => new Promise((ok, non) => {
+    film.addEventListener('canplaythrough', ok, { once: true });
+    film.addEventListener('error', non, { once: true });
+    setTimeout(ok, 1000);
+  });
+
+  // le navigateur a fini d'afficher le reste : les cubes tombent sans à-coup, même sur un petit téléphone
+  const auCalme = async () => {
+    if (document.readyState !== 'complete') {
+      await new Promise((ok) => { window.addEventListener('load', ok, { once: true }); setTimeout(ok, 1500); });
+    }
+    await new Promise((ok) => {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(ok, { timeout: 700 });
+      else setTimeout(ok, 250);
+    });
+  };
+
+  const lancerScene = async () => {
     // un téléphone reçoit des fichiers plus légers qu'un grand écran
-    const grand = scene.clientWidth * Math.min(2, window.devicePixelRatio || 1) > 920;
-    let posee = false;
-    const photoFinale = () => {
-      if (posee) return;
-      posee = true;
-      const photo = new Image();
+    const f = scene.clientWidth * Math.min(2, window.devicePixelRatio || 1) > 920
+      ? { av1: 'assets/img/chute-av1.mp4', mp4: 'assets/img/chute.mp4', avif: 'assets/img/pack-1560.avif', webp: 'assets/img/pack-1560.webp' }
+      : { av1: 'assets/img/chute-petit-av1.mp4', mp4: 'assets/img/chute-petit.mp4', avif: 'assets/img/pack-900.avif', webp: 'assets/img/pack-900.webp' };
+
+    // la photo nette, avec tous les cubes posés : elle remplace le film à la fin, ou s'il ne peut pas partir
+    let photo = null;
+    const preparerPhoto = () => {
+      if (photo) return;
+      const cadre = document.createElement('picture');
+      const source = document.createElement('source');
+      source.type = 'image/avif';
+      source.srcset = f.avif;
+      photo = new Image();
       photo.alt = '';
       photo.className = 'fondu';
-      photo.src = `assets/img/pack-${grand ? 1560 : 900}.webp`;
-      photo.decode().then(() => {
-        scene.append(photo);
-        photo.getBoundingClientRect();
-        photo.classList.add('la');
-      }).catch(() => {});
+      cadre.append(source, photo);
+      photo.src = f.webp;
+      scene.append(cadre);
     };
+    const montrerPhoto = () => {
+      preparerPhoto();
+      photo.decode().then(() => photo.classList.add('la')).catch(() => {});
+    };
+
     const film = document.createElement('video');
+    const sansFilm = () => { film.remove(); laSuite(); montrerPhoto(); };
     film.className = 'fondu';
     film.muted = true;
     film.defaultMuted = true;
     film.playsInline = true;
-    film.preload = 'auto';
     film.tabIndex = -1;
     film.setAttribute('aria-hidden', 'true');
-    let parti = false;
-    const sansFilm = () => { parti = true; film.removeAttribute('src'); film.load(); film.remove(); photoFinale(); };
-    const jouer = () => {
-      if (parti) return;
-      parti = true;
-      film.play().catch(sansFilm);
-    };
-    film.addEventListener('canplaythrough', jouer, { once: true });
     film.addEventListener('playing', () => film.classList.add('la'), { once: true });
+    const finir = () => { laSuite(); montrerPhoto(); };
+    film.addEventListener('ended', finir, { once: true });
     film.addEventListener('error', sansFilm, { once: true });
-    film.addEventListener('ended', photoFinale, { once: true });
-    film.src = `assets/img/chute${grand ? '' : '-petit'}.mp4`;
-    scene.append(film);
-    // pas entièrement chargé au bout de 3 s : la photo, plutôt qu'un film qui saccade
-    setTimeout(() => { if (!parti) sansFilm(); }, 3000);
+
+    const arret = new AbortController();
+    const tropLong = setTimeout(() => arret.abort(), 20000);
+    try {
+      const av1 = film.canPlayType('video/mp4; codecs="av01.0.08M.08"') === 'probably';
+      const r = await fetch(av1 ? f.av1 : f.mp4, { signal: arret.signal });
+      if (!r.ok) throw new Error(String(r.status));
+      const morceau = await r.blob();
+      clearTimeout(tropLong);
+      const charge = pret(film);
+      film.preload = 'auto';
+      film.src = URL.createObjectURL(morceau);
+      scene.append(film);
+      await charge;
+      await aLEcran(scene);
+      await auCalme();
+      await film.play();
+      preparerPhoto();
+      // un film de 1,9 s qui n'a pas fini au bout de 4 s est resté figé : la photo complète prend sa place
+      setTimeout(finir, 4000);
+    } catch (_) {
+      clearTimeout(tropLong);
+      sansFilm();
+    }
   };
-  if (!calme && !reseau.saveData && !/2g|3g/.test(reseau.effectiveType || '')) {
-    if (document.readyState === 'complete') lancerScene();
-    else window.addEventListener('load', lancerScene, { once: true });
-  }
+  // le film est demandé dès que la photo du haut est arrivée, sans attendre la police ni le reste
+  const photoDuHaut = new Promise((ok) => {
+    const haut = scene.querySelector('img');
+    if (haut.complete) { ok(); return; }
+    haut.addEventListener('load', ok, { once: true });
+    haut.addEventListener('error', ok, { once: true });
+    setTimeout(ok, 3000);
+  });
+  if (calme || reseau.saveData || /2g/.test(reseau.effectiveType || '')) laSuite();
+  else photoDuHaut.then(lancerScene);
 
   remplirCommunes();
   total();
