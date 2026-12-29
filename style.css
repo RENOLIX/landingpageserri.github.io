@@ -39,13 +39,14 @@ a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:.08em}
 .evitement{position:absolute;left:12px;top:-80px;z-index:50;padding:12px 18px;border-radius:10px;background:var(--jaune);color:var(--nuit);font-weight:600}
 .evitement:focus{top:12px}
 
-/* ============ En-tête : vert foncé comme les boutons, le logo tient entièrement dedans ============ */
+/* ============ En-tête : vert foncé comme les boutons, logo au milieu, bouton à droite ============ */
 .entete{position:sticky;top:0;z-index:30;background:var(--vert)}
 .entete :focus-visible{outline-color:var(--jaune)}
-.entete .cadre{display:flex;align-items:center;justify-content:space-between;height:var(--entete)}
-.logo{flex:none;border-radius:10px}
+/* les deux colonnes de côté ont la même largeur : le logo reste au milieu, bouton visible ou non */
+.entete .cadre{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:var(--entete);padding-inline:12px}
+.logo{grid-column:2;border-radius:10px}
 .logo img{width:95px;height:50px}
-.rappel{min-height:46px;padding-inline:1.25em;font-size:16px;border-radius:12px;background:#fff;color:var(--vert);visibility:hidden;opacity:0;
+.rappel{grid-column:3;justify-self:end;min-height:44px;padding-inline:.65em;font-size:15px;border-radius:12px;background:#fff;color:var(--vert);visibility:hidden;opacity:0;
   transition:background-color .2s,scale .25s var(--sortie),opacity .2s,visibility .2s}
 .rappel.visible{visibility:visible;opacity:1}
 @media (hover:hover){.rappel:hover{background:var(--eau)}}
@@ -127,7 +128,6 @@ input[aria-invalid=true]:focus,select[aria-invalid=true]:focus{border-color:#b80
 .resultat dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1.5px solid var(--filet)}
 .resultat dt{color:var(--encre-douce)}
 .resultat dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
-.resultat .note{padding:14px 16px;border-radius:12px;background:#fff3c2;color:#3a2f00;font-weight:500}
 .resultat .actions{display:grid;gap:12px;justify-items:start;margin-top:18px}
 .discret{padding:10px 0;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:.22em;cursor:pointer}
 
@@ -141,6 +141,10 @@ input[aria-invalid=true]:focus,select[aria-invalid=true]:focus{border-color:#b80
 .pied :focus-visible{outline-color:var(--jaune)}
 
 /* ============ Tablette et ordinateur ============ */
+@media (min-width:600px){
+  .entete .cadre{padding-inline:var(--marge)}
+  .rappel{min-height:46px;padding-inline:1.25em;font-size:16px}
+}
 @media (min-width:600px) and (max-width:959px){
   .offre{padding-top:40px}
   .direct .bouton{flex:none;padding-inline:1.6em}
@@ -170,5 +174,5 @@ input[aria-invalid=true]:focus,select[aria-invalid=true]:focus{border-color:#b80
   .panneau{grid-area:1/2}
   .panneau{margin-inline:0;padding:32px 34px 30px;scroll-margin-top:calc(var(--entete) + 20px)}
 }
-@media (max-width:349px){.duo{grid-template-columns:1fr}.pas button{width:46px}.pas input{width:50px}.direct .bouton{font-size:16px}}
+@media (max-width:349px){.rappel{display:none}.duo{grid-template-columns:1fr}.pas button{width:46px}.pas input{width:50px}.direct .bouton{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}

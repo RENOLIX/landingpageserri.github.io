@@ -31,13 +31,13 @@ window.PACK_SERRI = {
 <meta name="theme-color" content="#00432a">
 <link rel="icon" href="assets/img/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/icone-180.png">
-<link rel="canonical" href="https://renolix.github.io/landingpageserri.github.io/">
+<link rel="canonical" href="https://www.magimixalgerie.com/serri/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_DZ">
-<meta property="og:url" content="https://renolix.github.io/landingpageserri.github.io/">
+<meta property="og:url" content="https://www.magimixalgerie.com/serri/">
 <meta property="og:title" content="Pack Serri : 6 produits à 500 DA">
 <meta property="og:description" content="3 boîtes de (44 cubes) + 3 sachets de (10 cubes)">
-<meta property="og:image" content="https://renolix.github.io/landingpageserri.github.io/assets/img/partage.jpg">
+<meta property="og:image" content="https://www.magimixalgerie.com/serri/assets/img/partage.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -417,20 +417,19 @@ window.WILAYAS = [
   };
   const afficherResultat = (c, urlWhatsapp) => {
     const textes = {
-      test: ['Les commandes ne sont pas encore ouvertes', 'La page est en préparation : votre commande n’est partie nulle part.', 'Mode test. Pour recevoir les commandes, ajoutez un numéro WhatsApp ou un lien en haut du fichier index.html.'],
-      whatsapp: ['Encore une étape : envoyez le message', 'WhatsApp s’ouvre avec votre commande déjà écrite. Appuyez sur Envoyer pour la valider.', ''],
-      lien: ['Merci, votre commande est envoyée', 'Gardez votre téléphone à portée : on vous appelle pour confirmer la livraison.', ''],
+      test: ['Les commandes ne sont pas encore ouvertes', 'La page est en préparation : votre commande n’est partie nulle part.'],
+      whatsapp: ['Encore une étape : envoyez le message', 'WhatsApp s’ouvre avec votre commande déjà écrite. Appuyez sur Envoyer pour la valider.'],
+      lien: ['Merci, votre commande est envoyée', 'Gardez votre téléphone à portée : on vous appelle pour confirmer la livraison.'],
     }[mode];
     resultat.replaceChildren();
     resultat.append(element('h3', textes[0]));
-    if (textes[1]) resultat.append(element('p', textes[1]));
+    resultat.append(element('p', textes[1]));
     const dl = element('dl');
     [['Nom', c.nom], ['Téléphone', c.telephone.replace(/(\d{4})(\d{2})(\d{2})(\d{2})/, '$1 $2 $3 $4')], ['Livraison', `${c.commune}, ${c.wilaya.slice(3)}`],
       ['Commande', `${c.quantite} pack${c.quantite > 1 ? 's' : ''} Serri`], ['Total', `${nombre(c.total)}\u00a0DA`]].forEach(([t, d]) => {
       const l = element('div'); l.append(element('dt', t), element('dd', d)); dl.append(l);
     });
     resultat.append(dl);
-    if (textes[2]) resultat.append(element('p', textes[2], 'note'));
     const actions = element('div', '', 'actions');
     if (urlWhatsapp) {
       const a = element('a', 'Ouvrir WhatsApp', 'bouton');
@@ -538,7 +537,7 @@ window.WILAYAS = [
     film.tabIndex = -1;
     film.setAttribute('aria-hidden', 'true');
     let parti = false;
-    const sansFilm = () => { film.remove(); photoFinale(); };
+    const sansFilm = () => { parti = true; film.removeAttribute('src'); film.load(); film.remove(); photoFinale(); };
     const jouer = () => {
       if (parti) return;
       parti = true;
@@ -550,7 +549,8 @@ window.WILAYAS = [
     film.addEventListener('ended', photoFinale, { once: true });
     film.src = `assets/img/chute${grand ? '' : '-petit'}.mp4`;
     scene.append(film);
-    setTimeout(jouer, 3000);
+    // pas entièrement chargé au bout de 3 s : la photo, plutôt qu'un film qui saccade
+    setTimeout(() => { if (!parti) sansFilm(); }, 3000);
   };
   if (!calme && !reseau.saveData && !/2g|3g/.test(reseau.effectiveType || '')) {
     if (document.readyState === 'complete') lancerScene();

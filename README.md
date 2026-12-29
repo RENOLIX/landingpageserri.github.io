@@ -2,7 +2,9 @@
 
 Page de vente d'un seul pack : 3 boîtes de 44 cubes et 3 sachets de 10 cubes Serri (harira, poulet, tomate) à 500 DA.
 
-Page en ligne : https://renolix.github.io/landingpageserri.github.io/
+Page en ligne : https://magimixalgerie.com/serri (version allégée, sans l'animation). Elle est envoyée à part sur l'hébergement : un changement fait ici ne la met pas à jour.
+
+Version avec l'animation : https://renolix.github.io/landingpageserri.github.io/
 
 ## Recevoir les commandes
 
