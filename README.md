@@ -24,6 +24,8 @@ L'identifiant est dans `index.html`, deux fois : dans le script du haut et dans 
 - `PageView` à chaque visite ;
 - `Purchase` à chaque commande enregistrée, au prix des packs sans la livraison, en DZD.
 
+La « correspondance avancée automatique » est activée dans les paramètres de ce pixel chez Meta : à chaque commande, son script envoie aussi le téléphone du client, haché. Elle se désactive dans le Gestionnaire d'évènements, sans toucher à la page.
+
 ## Fichiers
 
 - `index.html` : la page, les réglages, la liste des 69 wilayas et le formulaire
